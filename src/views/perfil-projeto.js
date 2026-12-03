@@ -121,6 +121,7 @@ function PerfilProjeto() {
     }
 
     const proximaOrdem = (fases ? fases.length : 0) + 1;
+
     try {
       await api.post('/fases', {
         nome: nomeNovaFase.trim(),
@@ -189,6 +190,11 @@ function PerfilProjeto() {
         : `/fases/${faseId}/mover-direita`;
     try {
       await api.put(endpoint);
+      mensagemSucesso(
+        direcao === 'esquerda'
+          ? 'Fase movida para a esquerda com sucesso!'
+          : 'Fase movida para a direita com sucesso!'
+      );
       carregarDados();
     } catch (error) {
       mensagemErro(
@@ -216,8 +222,8 @@ function PerfilProjeto() {
     try {
       await api.delete(`/fases/${faseId}`);
       mensagemSucesso('Fase excluída com sucesso!');
-      setFases(fases.filter((f) => f.id !== faseId));
       setFasePendenteExclusaoSimples(null);
+      carregarDados();
     } catch (error) {
       const msg =
         error.response && error.response.data ? String(error.response.data) : '';
